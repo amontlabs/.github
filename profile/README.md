@@ -5,7 +5,9 @@
 
 <i>Practical, open-source software on emerging tech.</i>
 
-Building **[Silo](https://github.com/amontlabs/silo)** — Isolated computers for your agents. Silo runs them in local virtual machines, records everything they do, enforces rules at the boundary, and takes you back to any moment. Built in the open at [silo.amontlabs.com](https://silo.amontlabs.com).
+---
+
+Building **[silo](https://silo.amontlabs.com)**: computers for agents, built on deterministic primitives. Follow development at [silo.amontlabs.com/workshop](https://silo.amontlabs.com/workshop).
 
 ### Sponsors
 
@@ -14,5 +16,7 @@ Amont Labs is independent. If our work is useful to you, [sponsor it](https://gi
 <!-- sponsors-companies --><!-- sponsors-companies -->
 
 <!-- sponsors-backers --><!-- sponsors-backers -->
+
+---
 
 [hello@amontlabs.com](mailto:hello@amontlabs.com) · [amontlabs.com](https://amontlabs.com)
