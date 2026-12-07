@@ -7,7 +7,7 @@
 
 ---
 
-Building **[silo](https://silo.amontlabs.com)**: computers for agents, built on deterministic primitives. Follow development at [silo.amontlabs.com/workshop](https://silo.amontlabs.com/workshop).
+Building **[Ravine](https://ravine.amontlabs.com)**: computers for agents, built on deterministic primitives. Follow development at [ravine.amontlabs.com/workshop](https://ravine.amontlabs.com/workshop).
 
 ### Sponsors
 
