@@ -7,7 +7,7 @@
 
 ---
 
-Building **[Ravine](https://ravine.amontlabs.com)**: computers for agents, built on deterministic primitives. Follow development at [ravine.amontlabs.com/workshop](https://ravine.amontlabs.com/workshop).
+Building **[Ravine](https://ravine.sh)**: computers for agents, built on deterministic primitives. Follow development at [ravine.sh/workshop](https://ravine.sh/workshop).
 
 ### Sponsors
 
