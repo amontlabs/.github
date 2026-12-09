@@ -20,6 +20,11 @@ on:
         required: false
         default: false
         type: boolean
+      open_pr:
+        description: Open a pull request instead of pushing straight to the default branch
+        required: false
+        default: false
+        type: boolean
     secrets:
       SPONSORS_TOKEN:
         description: Classic PAT of an org owner with read:org and read:user
@@ -27,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update:
@@ -95,8 +101,8 @@ jobs:
           maximum: 24999
           template: '[{{#name}}{{ name }}{{/name}}{{^name}}{{ login }}{{/name}}]({{ url }})&emsp;'
 
-      - name: Commit changes
-        if: steps.token_check.outputs.present == 'true'
+      - name: Commit and push directly
+        if: steps.token_check.outputs.present == 'true' && !inputs.open_pr
         env:
           TARGET_FILE: ${{ inputs.file }}
         run: |
@@ -108,3 +114,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -s -m "chore(sponsors): update sponsors" -- "$TARGET_FILE"
           git push
+
+      - name: Open or update pull request
+        if: steps.token_check.outputs.present == 'true' && inputs.open_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_FILE: ${{ inputs.file }}
+          BRANCH: chore/update-sponsors
+        run: |
+          if git diff --quiet -- "$TARGET_FILE"; then
+            echo "Sponsors unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -s -m "chore(sponsors): update sponsors" -- "$TARGET_FILE"
+          git push --force origin "$BRANCH"
+          open_count=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$open_count" -eq 0 ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(sponsors): update sponsors" \
+              --body "Automated GitHub Sponsors README refresh."
+          fi
