@@ -13,6 +13,10 @@ Building **[Ravine](https://ravine.sh)**: computers for agents, built on determi
 
 Amont Labs is independent. If our work is useful to you, [sponsor it](https://github.com/sponsors/amontlabs).
 
+<!-- sponsors-partners --><!-- sponsors-partners -->
+
+<!-- sponsors-teams --><!-- sponsors-teams -->
+
 <!-- sponsors-companies --><!-- sponsors-companies -->
 
 <!-- sponsors-backers --><!-- sponsors-backers -->

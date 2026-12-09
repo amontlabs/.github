@@ -1,0 +1,110 @@
+# Reusable workflow that refreshes per-tier GitHub Sponsors blocks in a Markdown file.
+# Tiers (monthly, in cents):
+#   - Enterprise / Partner ($2,500+):  sponsors-partners  (84px logo)
+#   - Startup / Small Team ($500-2499): sponsors-teams    (64px logo)
+#   - Company ($250-499):              sponsors-companies (48px logo)
+#   - Backer ($25-249, optional):      sponsors-backers   (name link)
+# Private sponsors are never shown.
+# Needs SPONSORS_TOKEN: a classic PAT of an org owner with read:org and read:user.
+name: Sponsors README
+
+on:
+  workflow_call:
+    inputs:
+      file:
+        description: Path to the Markdown file to update
+        required: true
+        type: string
+      include_backers:
+        description: Whether to populate the sponsors-backers ($25-$249) marker
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      SPONSORS_TOKEN:
+        description: Classic PAT of an org owner with read:org and read:user
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check SPONSORS_TOKEN
+        id: token_check
+        env:
+          TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::SPONSORS_TOKEN is not set for this repository; skipping sponsors refresh."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.token_check.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enterprise / Partner ($2,500+)
+        if: steps.token_check.outputs.present == 'true'
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1.6.1
+        with:
+          token: ${{ secrets.SPONSORS_TOKEN }}
+          organization: true
+          file: ${{ inputs.file }}
+          marker: sponsors-partners
+          minimum: 250000
+          template: '<a href="{{#websiteUrl}}{{ websiteUrl }}{{/websiteUrl}}{{^websiteUrl}}{{ url }}{{/websiteUrl}}"><img src="{{ avatarUrl }}" width="84" height="84" alt="{{ login }}"></a>&nbsp;'
+
+      - name: Startup / Small Team ($500–$2,499)
+        if: steps.token_check.outputs.present == 'true'
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1.6.1
+        with:
+          token: ${{ secrets.SPONSORS_TOKEN }}
+          organization: true
+          file: ${{ inputs.file }}
+          marker: sponsors-teams
+          minimum: 50000
+          maximum: 249999
+          template: '<a href="{{#websiteUrl}}{{ websiteUrl }}{{/websiteUrl}}{{^websiteUrl}}{{ url }}{{/websiteUrl}}"><img src="{{ avatarUrl }}" width="64" height="64" alt="{{ login }}"></a>&nbsp;'
+
+      - name: Company ($250–$499)
+        if: steps.token_check.outputs.present == 'true'
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1.6.1
+        with:
+          token: ${{ secrets.SPONSORS_TOKEN }}
+          organization: true
+          file: ${{ inputs.file }}
+          marker: sponsors-companies
+          minimum: 25000
+          maximum: 49999
+          template: '<a href="{{#websiteUrl}}{{ websiteUrl }}{{/websiteUrl}}{{^websiteUrl}}{{ url }}{{/websiteUrl}}"><img src="{{ avatarUrl }}" width="48" height="48" alt="{{ login }}"></a>&nbsp;'
+
+      - name: Backers ($25–$249)
+        if: steps.token_check.outputs.present == 'true' && inputs.include_backers
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1.6.1
+        with:
+          token: ${{ secrets.SPONSORS_TOKEN }}
+          organization: true
+          file: ${{ inputs.file }}
+          marker: sponsors-backers
+          minimum: 2500
+          maximum: 24999
+          template: '[{{#name}}{{ name }}{{/name}}{{^name}}{{ login }}{{/name}}]({{ url }})&emsp;'
+
+      - name: Commit changes
+        if: steps.token_check.outputs.present == 'true'
+        env:
+          TARGET_FILE: ${{ inputs.file }}
+        run: |
+          if git diff --quiet -- "$TARGET_FILE"; then
+            echo "Sponsors unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -s -m "chore(sponsors): update sponsors" -- "$TARGET_FILE"
+          git push
