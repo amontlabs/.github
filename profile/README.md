@@ -5,11 +5,11 @@
 
 Building **[Ravine](https://ravine.sh)**: isolated computers for agents. Outside the machine, it enforces deterministic controls and captures every disk write and network call in a record the agent cannot alter. Teams get an extensible API to build on instead of engineering and maintaining low-level virtualization and enforcement infrastructure themselves.
 
-Also maintaining **[LCU](https://github.com/amontlabs/lcu)** (2,600+ stars on GitHub), with contributions to [microsandbox](https://github.com/superradcompany/microsandbox) and [libkrun](https://github.com/libkrun/libkrun). Independent open-source software by [Antton Lepretre](https://polarzero.xyz) (polarzero), based in Paris.
+Also maintaining **[LCU](https://github.com/amontlabs/lcu)** (2,600+ stars on GitHub), with contributions to [microsandbox](https://github.com/superradcompany/microsandbox) and [libkrun](https://github.com/libkrun/libkrun). Open-source software by [Antton Lepretre](https://polarzero.xyz) (polarzero), based in Paris.
 
 ### Sponsors
 
-Amont Labs is independent. If this work is useful to you, [sponsor it](https://github.com/sponsors/amontlabs).
+If this work is useful to you, [sponsor it](https://github.com/sponsors/amontlabs).
 
 <!-- sponsors-partners --><!-- sponsors-partners -->
 
