@@ -3,7 +3,7 @@
   <img alt="amont" src="amont.svg" width="200">
 </picture>
 
-Building **[Ravine](https://ravine.sh)**: isolated computers for agents on an opinionated core of deterministic primitives. Handles isolation and enforcement outside the VM, exposing an API teams can build on without starting from scratch.
+Building **[Ravine](https://ravine.sh)**: isolated computers for agents, with deterministic controls enforced from outside the machine. Teams get an extensible API to build on instead of engineering and maintaining low-level virtualization and enforcement infrastructure themselves.
 
 Also maintaining **[LCU](https://github.com/amontlabs/lcu)** (2,600+ stars on GitHub), with contributions to [microsandbox](https://github.com/superradcompany/microsandbox) and [libkrun](https://github.com/libkrun/libkrun). Independent open-source software by [Antton Lepretre](https://polarzero.xyz) (polarzero), based in Paris.
 
